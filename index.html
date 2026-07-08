@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collectif 1440 — Collection 1</title>
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<style>
+/* ============================================
+   POLICES
+   Remplace le nom de chaque police et le chemin
+   du fichier .otf par les vraies valeurs.
+   Les 27 fichiers .otf doivent être placés dans
+   un dossier "fonts" à la racine du projet.
+   ============================================ */
+
+@font-face { font-family: "Police-01"; src: url("fonts/Police-01.otf") format("opentype"); }
+@font-face { font-family: "Police-02"; src: url("fonts/Police-02.otf") format("opentype"); }
+@font-face { font-family: "Police-03"; src: url("fonts/Police-03.otf") format("opentype"); }
+@font-face { font-family: "Police-04"; src: url("fonts/Police-04.otf") format("opentype"); }
+@font-face { font-family: "Police-05"; src: url("fonts/Police-05.otf") format("opentype"); }
+@font-face { font-family: "Police-06"; src: url("fonts/Police-06.otf") format("opentype"); }
+@font-face { font-family: "Police-07"; src: url("fonts/Police-07.otf") format("opentype"); }
+@font-face { font-family: "Police-08"; src: url("fonts/Police-08.otf") format("opentype"); }
+@font-face { font-family: "Police-09"; src: url("fonts/Police-09.otf") format("opentype"); }
+@font-face { font-family: "Police-10"; src: url("fonts/Police-10.otf") format("opentype"); }
+@font-face { font-family: "Police-11"; src: url("fonts/Police-11.otf") format("opentype"); }
+@font-face { font-family: "Police-12"; src: url("fonts/Police-12.otf") format("opentype"); }
+@font-face { font-family: "Police-13"; src: url("fonts/Police-13.otf") format("opentype"); }
+@font-face { font-family: "Police-14"; src: url("fonts/Police-14.otf") format("opentype"); }
+@font-face { font-family: "Police-15"; src: url("fonts/Police-15.otf") format("opentype"); }
+@font-face { font-family: "Police-16"; src: url("fonts/Police-16.otf") format("opentype"); }
+@font-face { font-family: "Police-17"; src: url("fonts/Police-17.otf") format("opentype"); }
+@font-face { font-family: "Police-18"; src: url("fonts/Police-18.otf") format("opentype"); }
+@font-face { font-family: "Police-19"; src: url("fonts/Police-19.otf") format("opentype"); }
+@font-face { font-family: "Police-20"; src: url("fonts/Police-20.otf") format("opentype"); }
+@font-face { font-family: "Police-21"; src: url("fonts/Police-21.otf") format("opentype"); }
+@font-face { font-family: "Police-22"; src: url("fonts/Police-22.otf") format("opentype"); }
+@font-face { font-family: "Police-23"; src: url("fonts/Police-23.otf") format("opentype"); }
+@font-face { font-family: "Police-24"; src: url("fonts/Police-24.otf") format("opentype"); }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.menu-haut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #000;
+}
+
+.menu-haut img {
+    height: 48px;
+    display: block;
+    cursor: pointer;
+}
+
+.liens-menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.liens-menu a {
+    font-size: 0.8rem;
+    color: #666;
+    text-decoration: none;
+}
+
+.liens-menu a:hover {
+    color: #000;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+.vue {
+    display: none;
+    width: 100%;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.vue.actif {
+    display: flex;
+}
+
+#vue-accueil {
+    justify-content: flex-start;
+    padding-top: 18vh;
+}
+
+.zone-texte-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 5rem;
+}
+
+#zone-texte {
+    width: 100%;
+    min-height: 1.3em;
+    font-size: 30pt;
+    line-height: 1.3;
+    text-align: center;
+    outline: none;
+    border: none;
+    padding: 0;
+    color: #000;
+    background: #fff;
+    transition: font-family 0.1s ease;
+}
+
+#placeholder-texte {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    font-size: 30pt;
+    line-height: 1.3;
+    text-align: center;
+    color: #bbb;
+    pointer-events: none;
+    user-select: none;
+}
+
+.rangee-du-haut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+#btn-aleatoire {
+    padding: 0.75rem 1.5rem;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#btn-aleatoire:hover {
+    background: #fff;
+    color: rgba(0, 0, 0, 0.25);
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+.texte-about {
+    font-size: 18pt;
+    text-align: left;
+    max-width: 900px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.texte-contact {
+    font-size: 18pt;
+    text-align: center;
+    max-width: 900px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.ligne {
+    display: block;
+}
+
+.ligne-compacte {
+    display: block;
+    line-height: 1;
+}
+
+.jauges {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.jauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.jauge label {
+    font-size: 0.8rem;
+    color: #000;
+}
+
+.jauge input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 1px;
+    background: #000;
+    outline: none;
+    cursor: pointer;
+}
+
+.jauge input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #000;
+    cursor: pointer;
+}
+
+.jauge input[type="range"]::-moz-range-track {
+    height: 1px;
+    background: #000;
+}
+
+.jauge input[type="range"]::-moz-range-thumb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #000;
+    border: none;
+    cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<header class="menu-haut">
+    <a href="#" data-vue="accueil" class="lien-logo">
+        <img src="images/logo.png" alt="Collectif 1440">
+    </a>
+    <nav class="liens-menu">
+        <a href="#" data-vue="about">À propos</a>
+        <a href="#" data-vue="contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <div id="vue-accueil" class="vue actif">
+        <div class="rangee-du-haut">
+            <button id="btn-aleatoire">Aléatoire</button>
+
+            <div class="jauges">
+                <div class="jauge">
+                    <label for="jauge-taille">Taille de police</label>
+                    <input type="range" id="jauge-taille" min="12" max="80" value="30" step="1" data-valeur-base="30">
+                </div>
+                <div class="jauge">
+                    <label for="jauge-espacement">Espacement des lettres</label>
+                    <input type="range" id="jauge-espacement" min="-5" max="30" value="0" step="1" data-valeur-base="0">
+                </div>
+                <div class="jauge">
+                    <label for="jauge-hauteur">Hauteur de ligne</label>
+                    <input type="range" id="jauge-hauteur" min="80" max="250" value="130" step="5" data-valeur-base="130">
+                </div>
+            </div>
+        </div>
+
+        <div class="zone-texte-wrapper">
+            <div
+                id="zone-texte"
+                contenteditable="true"
+            ></div>
+            <div id="placeholder-texte">Écris quelque chose ici...</div>
+        </div>
+    </div>
+
+    <div id="vue-about" class="vue">
+        <p class="texte-about">Collectif 1440 est un regroupement étudiant qui a pour but de<br>cultiver une curiosité et un engouement pour la typographie<br>chez la communauté étudiante de l'École de design de l'UQAM.<br><br>Une nouvelle collection se prépare, à tout de suite :)</p>
+    </div>
+
+    <div id="vue-contact" class="vue">
+        <p class="texte-contact">
+            <span class="ligne">Instagram</span>
+            <span class="ligne-compacte">@collectif1440</span>
+            <span class="ligne" style="margin-top: 1.5em;">Courriel</span>
+            <span class="ligne-compacte">info@collectif1440.xyz</span>
+        </p>
+    </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Liste des 27 typographies. Remplace ces noms par
+    // les vrais noms de police une fois les .otf renommés
+    // dans le CSS ci-dessus.
+    const polices = [
+        "Police-01", "Police-02", "Police-03", "Police-04", "Police-05",
+        "Police-06", "Police-07", "Police-08", "Police-09", "Police-10",
+        "Police-11", "Police-12", "Police-13", "Police-14", "Police-15",
+        "Police-16", "Police-17", "Police-18", "Police-19", "Police-20",
+        "Police-21", "Police-22", "Police-23", "Police-24"
+    ];
+
+    const zoneTexte = document.getElementById("zone-texte");
+    const placeholderTexte = document.getElementById("placeholder-texte");
+    const btnAleatoire = document.getElementById("btn-aleatoire");
+    const liensNav = document.querySelectorAll("[data-vue]");
+    const vues = document.querySelectorAll(".vue");
+    const jaugeTaille = document.getElementById("jauge-taille");
+    const jaugeEspacement = document.getElementById("jauge-espacement");
+    const jaugeHauteur = document.getElementById("jauge-hauteur");
+
+    // Jauges: taille de police, espacement des lettres, hauteur de ligne.
+    // Chaque jauge applique directement son style à #zone-texte.
+    jaugeTaille.addEventListener("input", () => {
+        zoneTexte.style.fontSize = `${jaugeTaille.value}pt`;
+    });
+
+    jaugeEspacement.addEventListener("input", () => {
+        zoneTexte.style.letterSpacing = `${jaugeEspacement.value / 100}em`;
+    });
+
+    jaugeHauteur.addEventListener("input", () => {
+        zoneTexte.style.lineHeight = jaugeHauteur.value / 100;
+    });
+
+    // Double-clic sur une jauge: retour à sa valeur de base.
+    [jaugeTaille, jaugeEspacement, jaugeHauteur].forEach((jauge) => {
+        jauge.addEventListener("dblclick", () => {
+            jauge.value = jauge.dataset.valeurBase;
+            jauge.dispatchEvent(new Event("input"));
+        });
+    });
+
+    // Affiche le placeholder seulement si la zone est vide ET pas en focus.
+    // Comme le placeholder est un élément séparé avec pointer-events: none,
+    // le clic passe toujours directement à travers vers #zone-texte,
+    // ce qui place le curseur dès le premier clic.
+    function mettreAJourPlaceholder() {
+        const estVide = zoneTexte.textContent.trim() === "";
+        const estFocus = document.activeElement === zoneTexte;
+        placeholderTexte.style.display = (estVide && !estFocus) ? "block" : "none";
+    }
+
+    zoneTexte.addEventListener("focus", mettreAJourPlaceholder);
+    zoneTexte.addEventListener("blur", mettreAJourPlaceholder);
+
+    // Navigation interne: aucun lien ne quitte la page.
+    // On affiche simplement la vue demandée et on masque les autres.
+    liensNav.forEach((lien) => {
+        lien.addEventListener("click", (evenement) => {
+            evenement.preventDefault();
+            const cible = lien.getAttribute("data-vue");
+
+            vues.forEach((vue) => {
+                vue.classList.toggle("actif", vue.id === `vue-${cible}`);
+            });
+        });
+    });
+
+    let dernierIndex = -1;
+
+    // Force le retour du placeholder gris dès que le texte est vidé.
+    // Sans ça, un contenteditable garde souvent un <br> vide après
+    // effacement, ce qui empêche le sélecteur CSS :empty de fonctionner.
+    zoneTexte.addEventListener("input", () => {
+        if (zoneTexte.textContent.trim() === "") {
+            zoneTexte.innerHTML = "";
+        }
+        mettreAJourPlaceholder();
+    });
+
+    mettreAJourPlaceholder();
+
+    btnAleatoire.addEventListener("click", () => {
+        let index;
+        // évite de retomber deux fois de suite sur la même police
+        do {
+            index = Math.floor(Math.random() * polices.length);
+        } while (index === dernierIndex && polices.length > 1);
+        dernierIndex = index;
+
+        const police = polices[index];
+        zoneTexte.style.fontFamily = `"${police}", sans-serif`;
+    });
+});
+</script>
+
+</body>
+</html>
